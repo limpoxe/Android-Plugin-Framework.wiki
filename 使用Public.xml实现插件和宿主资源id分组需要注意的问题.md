@@ -1,10 +1,15 @@
-1、android gradle插件1.3.+版本在执行mergeResource任务时忽略了public，所以merge完成后的build目录下的res目录下没有public相关的内容
-   因此，在1.3.0以下，可以直接将public.xml放在源码res目录参与编译， 而1.3.＋需要在编译时通过脚本将public插入到merge完成后的build目录下的res目录下
-   之所以这样做可行，是因为aapt本身是支持public的，只是gradle插件在对资源做预处理（merge）时对public做了过滤。
+#1、android gradle插件1.3.+版本不支持public的问题
+    android gradle插件1.3.+版本在执行mergeResource任务时忽略了public，所以merge完成后的build目录下的res目录下没有public相关的内容。
+    
+    因此，在1.3.0以下，可以直接将public.xml放在源码res目录参与编译， 而1.3.＋需要在编译时通过脚本将public插入到merge完成后的build
+    目录下的res目录下。
+    
+    之所以这样做可行，是因为aapt本身是支持public的，只是gradle插件在对资源做预处理（merge）时对public做了过滤。
    
-2、public文件原本是用来固定id，用于rom更新后维持系统资源id不变。
-   用法有两种，1、<public />节点，指定单个id的值，2、<public-padding />节点，指定批量id的值
-   id分组使用的是<public-padding />
+#2、\<public-padding /\>
+    public 文件原本是用来固定id，用于rom更新后维持系统资源id不变。
+    用法有两种，1、<public />节点，指定单个id的值，2、<public-padding />节点，指定批量id的值
+    id分组使用的是<public-padding />
 
 3、aapt编译资源时，自动生成id的格式是PPTTNNNN，而且对同一种类型的资源的id而言，生成id的PPTT段要相同，这是前提。
   基于这个前提，由于public事先指定了资源的id，也即指定了某类型资源的id的PPTT段。因此aapt在生成id时为了保持同种类型资源id的格式一致性，会以public
