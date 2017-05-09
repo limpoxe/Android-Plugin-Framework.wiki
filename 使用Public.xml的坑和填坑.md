@@ -1,4 +1,4 @@
-##1、gradle插件1.3.+版本不支持public的问题
+## 1、gradle插件1.3.+版本不支持public的问题
     android gradle插件1.3.+版本在执行mergeResource任务时忽略了public，所以merge完成后的build目录下的
     res目录下没有public相关的内容。
     
@@ -8,7 +8,7 @@
     之所以这样做可行，是因为aapt本身是支持public的，只是gradle插件在对资源做预处理（merge）时对public做
     了过滤。
    
-##2、\<public-padding /\>
+## 2、\<public-padding /\>
     public 文件原本是用来固定id，用于rom更新后维持系统资源id不变。
     用法有两种，
         1、<public />节点，指定单个id的值，
@@ -16,7 +16,7 @@
 
     id分组使用的是<public-padding />。
 
-##3、PPTTNNNN之TT段分组
+## 3、PPTTNNNN之TT段分组
     aapt编译资源时，自动生成id的格式是PPTTNNNN，而且对同一种类型的资源的id而言，生成id的PPTT段要相同，这
     是前提。
     
@@ -25,13 +25,13 @@
 
     也即可以通过public来指定某类型的资源Id以什么PPTT开头，达到资源id分组效果。
   
-##4、public指定PP段
+## 4、public指定PP段
     public的PP段只能指定为7f，指定为其他值编译时会被aapt修正为7f。
 
-##5、public指定Attr的TT段
+## 5、public指定Attr的TT段
     通过public指定PPTT时，attr的TT一定需要是所有类型中最小的，其他几种资源类型顺序可以随意。
 
-##6、插件主题和宿主主题继承关系。
+## 6、插件主题和宿主主题继承关系。
     插件中只能使用系统内置主题，或者继承自系统内置主题的插件自定义主题。
     
     插件中不能使用宿主自定义主题，不能使用继承自宿主自定义主题的插件自定义主题，在插件中使用这些主题时，来
@@ -60,7 +60,7 @@
     在编译插件时再通过脚本自动将宿主中导出的style相关的xml附加到编译目录下，完成对宿主主题的重定义，说是重定
     义，其实就是copy。而且这个过程对插件而言是完全无感知的。然后插件的就可以对“宿主主题”随意使用和扩展了。
 
-##7、public实现分组导致declare－styleable不能识别
+## 7、public实现分组导致declare－styleable不能识别
     不确定通过PP段分组资源id是否也有这个问题，未尝试。
 
     插件中使用宿主资源，需要在编译插件时通过-I参数, 追加宿主编译时生成的._ap文件到编译路径，这会导致在插件的
@@ -85,7 +85,7 @@
 
     好在这些问题都可以通过脚本解决，而且对插件而言是无感知的。    
 
-##8、基于attr的主题换肤功能
+## 8、基于attr的主题换肤功能
     要实现基于attr的主题换肤功能，attr不能在public中通过TT段来分组， 而是需要通过NNNN段来分段实现分组，保证插件
     和宿主的attr的PPTT段相同.
    
