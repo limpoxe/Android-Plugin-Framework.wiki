@@ -1,3 +1,6 @@
+
+android gradle plugin 3.2.1 + aapt2以后，下文描述的部分坑已经不存在
+
 ## 1、gradle插件1.3.+版本不支持public的问题
     android gradle插件1.3.+版本在执行mergeResource任务时忽略了public，所以merge完成后的build目录下的
     res目录下没有public相关的内容。
